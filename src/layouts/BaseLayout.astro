@@ -1,0 +1,49 @@
+---
+import '../styles/global.css';
+import Sidebar from '../components/astro/Sidebar.astro';
+
+export interface Props {
+  title: string;
+  currentPath?: string;
+}
+
+const { title, currentPath } = Astro.props;
+const activePath = currentPath || Astro.url.pathname;
+---
+
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>{title}</title>
+  </head>
+  <body class="bg-gray-50">
+    <!-- Sidebar -->
+    <Sidebar currentPath={activePath} />
+    
+    <!-- Mobile menu button -->
+    <div class="lg:hidden">
+      <div class="sticky top-0 z-40 flex h-16 shrink-0 items-center gap-x-4 border-b border-gray-200 bg-white px-4 shadow-sm sm:gap-x-6 sm:px-6">
+        <button 
+          type="button" 
+          class="-m-2.5 p-2.5 text-gray-700"
+          onclick="toggleMobileSidebar()"
+        >
+          <span class="sr-only">Open sidebar</span>
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.75 6.75h16.5M3.75 12h16.5m-16.5 5.25h16.5" />
+          </svg>
+        </button>
+        <div class="flex-1 text-sm font-semibold leading-6 text-gray-900">{title}</div>
+      </div>
+    </div>
+
+    <!-- Main content -->
+    <main class="lg:pl-72">
+      <div class="px-4 py-10 sm:px-6 lg:px-8 lg:py-6">
+        <slot />
+      </div>
+    </main>
+  </body>
+</html>
